@@ -47,6 +47,10 @@ verify() { echo "$1  $2" | sha256sum -c - >/dev/null || { echo "checksum mismatc
 export DEBIAN_FRONTEND=noninteractive
 # On a fresh VM, cloud-init may still hold the dpkg lock when Packer starts: wait for it.
 apt_get() { apt-get -o DPkg::Lock::Timeout=300 "$@"; }
+
+sed -i 's|http://deb.debian.org|http://mirror.yandex.ru|g' /etc/apt/sources.list.d/debian.sources && \
+rm -rf /var/lib/apt/lists/* && \
+
 apt_get update
 # The container's base is pinned, the snapshot's is Hetzner's current image: both get today's fixes.
 # Keep the base image's changed config files: no prompt, no replaced file.
